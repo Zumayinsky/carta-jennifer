@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Jennifer ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Montserrat:wght@300;400;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body id="cuerpo">
+
+    <audio id="musica-triste" src="miau-triste.mp3" preload="auto"></audio>
+    <audio id="musica-feliz" src="One Direction-What Makes You Beautiful.mp3" preload="auto"></audio>
+
+    <div id="pantalla-inicio">
+        <div class="container fade-in">
+            <h2 class="subtitulo-vday">💖 14 de Febrero 💖</h2>
+            <h1>¡Feliz Día de San Valentín, Jennifer! 🌹</h1>
+            <p>Tienes una emergencia dental... <br>bueno, en realidad es una sorpresa jajaja</p>
+            <button class="btn btn-principal" id="btn-comenzar" onclick="abrirCarta()">Abrir mensaje 💌</button>
+        </div>
+    </div>
+
+    <div id="pantalla-carta" style="display: none;">
+        <div class="container">
+            <h1>Para la dentista más guapa... 🦷</h1>
+            <div id="texto-carta"></div>
+            <div id="controles-carta" style="display: none; flex-direction: column; gap: 10px; margin-top: 20px;">
+                <button class="btn" onclick="leerPregunta()">Continuar... 🩺<br><small>(Bajo tu propio riesgo)</small></button>
+                <button class="btn btn-secundario" onclick="finalizar()">Cerrar consulta 🚪</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="contenido-juego" style="display: none;">
+        <div class="container" id="contenedor-final">
+            <h1 id="titulo">Diagnóstico final...<br> <small>(aprovechando la oportunidad)</small></h1>
+            <p id="mensaje">¿Aceptarías una salida con este paciente? ❤️</p>
+            
+            <div class="botones-container" id="botones-si-no">
+                <button id="btn-si" class="btn btn-si" onclick="aceptar()">¡SÍ, ACEPTO! 😍</button>
+                <button id="btn-no" class="btn btn-no" onmouseover="moverBoton(this)" onclick="moverBoton(this)">No</button>
+            </div>
+
+            <div id="seccion-cupon" style="display: none; margin-top: 20px;">
+                <div id="ticket" class="ticket">
+                    <h3>VALE POR UNA CITA ✨</h3>
+                    <hr>
+                    <div class="ticket-info">
+                        <p>Paciente: <b>Jennifer</b></p>
+                        <p>Tratamiento: <b>Una salida increíble</b><br> <small>(Prometo no comer muchos dulces)</small></p>
+                    </div>
+                    <small class="folio">Folio: SONRISA-2026-JEN</small>
+                </div>
+                <button class="btn-download" onclick="descargarCupon()">Guardar Receta 📩</button>
+                <br>
+                <button id="btn-pro" class="btn-dentista" onclick="activarModoPro()">Activar Modo Dra. Jen 🦷✨</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const textoParaEscribir = `Hola Jennifer... <br><br>
+            Quería decirte que tienes una sonrisa que ilumina cualquier lugar (y no lo digo porque seas dentista, ¡es la verdad! 😉). <br><br>
+            Tienes unos ojos hermosos y cabello castaño que te queda increíble. <br><br>
+            Eres una chica brillante y hermosa en todos los sentidos. ❤️<br><br>
+            Te deseo un maravilloso día, ¡que seas muy feliz en tu vida llena de éxitos!<br><br>
+            ¡Feliz San Valentín!`;
+
+        let modoOdontoActivo = false;
+
+        function createFallingEmoji() {
+            const emojisNormales = ['✨', '💖', '🌹', '🌸', '❤️'];
+            const emojisDentista = ['🦷', '🪥', '🧼', '✨', '💎'];
+            const lista = modoOdontoActivo ? emojisDentista : emojisNormales;
+            
+            const emoji = document.createElement('div');
+            emoji.classList.add('heart'); 
+            emoji.innerHTML = lista[Math.floor(Math.random() * lista.length)];
+            emoji.style.left = Math.random() * 100 + 'vw';
+            emoji.style.animationDuration = Math.random() * 3 + 2 + 's';
+            document.body.appendChild(emoji);
+            setTimeout(() => emoji.remove(), 5000);
+        }
+        setInterval(createFallingEmoji, 300);
+
+        function abrirCarta() {
+            document.getElementById('pantalla-inicio').style.display = 'none';
+            document.getElementById('pantalla-carta').style.display = 'flex';
+            efectoEscritura();
+        }
+
+        function efectoEscritura() {
+            const elemento = document.getElementById('texto-carta');
+            let i = 0;
+            function escribir() {
+                if (i < textoParaEscribir.length) {
+                    if (textoParaEscribir.substr(i, 4) === "<br>") {
+                        elemento.innerHTML += "<br>"; i += 4;
+                    } else {
+                        elemento.innerHTML += textoParaEscribir.charAt(i); i++;
+                    }
+                    setTimeout(escribir, 45);
+                } else {
+                    document.getElementById('controles-carta').style.display = 'flex';
+                }
+            }
+            escribir();
+        }
+
+        function finalizar() {
+            document.getElementById('musica-triste').play();
+            document.body.style.filter = "grayscale(100%)";
+            document.getElementById('pantalla-carta').innerHTML = `
+                <div class="container">
+                    <h1>Consulta Cancelada ❌</h1>
+                    <p>La Dra. Jen ha salido del consultorio... 🥀</p>
+                    <button class="btn" onclick="location.reload()">Re-agendar cita 🔄</button>
+                </div>`;
+        }
+
+        function leerPregunta() {
+            document.getElementById('pantalla-carta').style.display = 'none';
+            document.getElementById('contenido-juego').style.display = 'flex';
+        }
+
+        function moverBoton(btn) {
+            // Ajuste corregido: position fixed y z-index alto para que nunca desaparezca
+            const width = window.innerWidth - btn.offsetWidth - 20;
+            const height = window.innerHeight - btn.offsetHeight - 20;
+            
+            const x = Math.random() * width;
+            const y = Math.random() * height;
+            
+            btn.style.position = "fixed";
+            btn.style.zIndex = "1000";
+            btn.style.left = x + "px";
+            btn.style.top = y + "px";
+        }
+
+        function aceptar() {
+            const musica = document.getElementById('musica-feliz');
+            musica.volume = 0.5;
+            musica.play();
+            document.getElementById('titulo').innerHTML = "¡SABÍA QUE DIRÍAS QUE SÍ! 😍";
+            document.getElementById('mensaje').innerHTML = "Prometo que será una salida sin caries.<br>Aquí tienes tu pase especial:";
+            document.getElementById('botones-si-no').style.display = 'none';
+            document.getElementById('seccion-cupon').style.display = 'block';
+            
+            var duration = 3 * 1000;
+            var end = Date.now() + duration;
+
+            (function frame() {
+              confetti({ particleCount: 3, angle: 60, spread: 55, origin: { x: 0 }, colors: ['#ff4d6d', '#ffb3c1'] });
+              confetti({ particleCount: 3, angle: 120, spread: 55, origin: { x: 1 }, colors: ['#b2f7ef', '#ffb3c1'] });
+              if (Date.now() < end) { requestAnimationFrame(frame); }
+            }());
+        }
+
+        function activarModoPro() {
+            modoOdontoActivo = true;
+            document.body.classList.add('modo-dentista');
+            document.getElementById('titulo').innerHTML = "¡Dra. Jennifer al rescate! 🦷✨";
+            document.getElementById('btn-pro').style.display = 'none';
+            for(let i=0; i<15; i++) { setTimeout(createFallingEmoji, i * 100); }
+        }
+
+        function descargarCupon() {
+            const ticket = document.getElementById('ticket');
+            html2canvas(ticket, { backgroundColor: null, scale: 2 }).then(canvas => {
+                const link = document.createElement('a');
+                link.download = 'receta-especial-jennifer.png';
+                link.href = canvas.toDataURL("image/png");
+                link.click();
+            });
+        }
+    </script>
+</body>
+</html>

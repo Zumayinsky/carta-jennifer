@@ -1,0 +1,92 @@
+/* --- BASE --- */
+body {
+    margin: 0; padding: 0; display: flex; justify-content: center; align-items: center;
+    height: 100vh; background: linear-gradient(-45deg, #e0f7fa, #fce4ec, #b2f7ef, #f8bbd0);
+    background-size: 400% 400%; animation: gradient 15s ease infinite;
+    font-family: 'Montserrat', sans-serif; overflow: hidden; text-align: center;
+    transition: all 0.8s ease;
+}
+
+@keyframes gradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* --- MODO DENTISTA --- */
+body.modo-dentista {
+    background: linear-gradient(-45deg, #b2f7ef, #ffffff, #b2f7ef);
+}
+.modo-dentista .container {
+    border-color: #4db6ac;
+    box-shadow: 0 15px 35px rgba(77, 182, 172, 0.4);
+}
+.modo-dentista h1 { color: #00796b; }
+
+/* --- CONTENEDORES --- */
+.container {
+    background: rgba(255, 255, 255, 0.96);
+    padding: 30px; border-radius: 30px; border: 2px solid #ffb3c1;
+    box-shadow: 0 15px 35px rgba(255, 179, 193, 0.3);
+    width: 85%; max-width: 380px; backdrop-filter: blur(10px);
+    z-index: 20; position: relative;
+}
+
+/* --- TIPOGRAFÍA --- */
+h1 { color: #d81b60; font-family: 'Playfair Display', serif; font-size: 1.6rem; margin-bottom: 15px; }
+.subtitulo-vday { color: #ff4d6d; font-family: 'Montserrat'; font-size: 0.9rem; margin-bottom: 0; text-transform: uppercase; letter-spacing: 2px; }
+p { color: #4a4a4a; font-size: 1rem; line-height: 1.4; }
+#texto-carta { text-align: left; font-size: 0.95rem; color: #333; line-height: 1.6; min-height: 150px; font-weight: 400; font-family: 'Montserrat', sans-serif; }
+
+/* --- BOTONES --- */
+.btn {
+    padding: 15px 25px; font-size: 0.9rem; font-weight: 600; border: none;
+    border-radius: 15px; cursor: pointer; background-color: #4db6ac; color: white;
+    transition: all 0.3s; box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    font-family: 'Montserrat', sans-serif;
+}
+.btn:hover { transform: scale(1.05); background-color: #26a69a; }
+
+.btn-si {
+    background-color: #ff4d6d;
+    animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+    0% { transform: scale(1); }
+    14% { transform: scale(1.1); }
+    28% { transform: scale(1); }
+    42% { transform: scale(1.1); }
+    70% { transform: scale(1); }
+}
+
+/* Transición suave añadida para que el botón "escape" con estilo */
+.btn-no { 
+    background-color: #cfd8dc; 
+    color: #546e7a; 
+    transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+}
+
+.btn-download { background-color: #d81b60; color: white; border: none; padding: 12px 20px; border-radius: 8px; cursor: pointer; margin-top: 15px; font-weight: bold; width: 100%; }
+
+.btn-dentista {
+    background-color: transparent; color: #4db6ac; padding: 8px 15px;
+    border: 2px solid #4db6ac; border-radius: 10px; cursor: pointer;
+    font-weight: 600; margin-top: 20px; font-size: 0.8rem;
+}
+
+/* --- TICKET --- */
+.ticket {
+    background: #ffffff; border: 3px dashed #4db6ac; padding: 20px;
+    border-radius: 15px; color: #004d40; margin-top: 15px;
+    position: relative; overflow: hidden;
+}
+.ticket h3 { margin: 0; font-family: 'Playfair Display'; color: #00796b; }
+.ticket-info { text-align: left; margin: 15px 0; font-size: 0.9rem; }
+.folio { opacity: 0.5; font-size: 0.7rem; display: block; margin-top: 10px; }
+
+/* --- ELEMENTOS QUE CAEN --- */
+.heart { position: absolute; top: -10%; font-size: 24px; animation: fall linear infinite; z-index: 1; pointer-events: none; opacity: 0.8; }
+@keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+
+.botones-container { display: flex; justify-content: center; gap: 15px; margin-top: 20px; min-height: 60px; position: relative; }
